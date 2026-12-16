@@ -542,7 +542,7 @@ impl App {
                 .with_title("Spark Media Flyout")
                 .with_window_icon(icon())
                 .with_theme(Some(if self.desktop.dark { Theme::Dark } else { Theme::Light }))
-                .with_inner_size(LogicalSize::new(1080.0, 760.0))
+                .with_inner_size(LogicalSize::new(1470.0, 760.0))
                 .with_min_inner_size(LogicalSize::new(720.0, 480.0));
             if let Some(f) = self.remembered.settings {
                 let screens: Vec<_> = el.available_monitors().map(|m| (m.position(), m.size())).collect();

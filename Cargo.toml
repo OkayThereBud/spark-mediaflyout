@@ -1,6 +1,6 @@
 [package]
 name = "spark-mediaflyout"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.92"
 description = "A system media flyout for Windows and Linux with six interchangeable designs"
