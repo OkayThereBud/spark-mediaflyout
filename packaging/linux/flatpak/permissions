@@ -1,0 +1,19 @@
+# What the Flatpak may use, one option for "flatpak build-finish" per line.
+# Windows. X11 first, as Wayland does not let the flyout choose its place.
+--share=ipc
+--socket=x11
+--socket=wayland
+--device=dri
+# Covers on the web.
+--share=network
+# The system volume.
+--socket=pulseaudio
+# Players and the tray.
+--talk-name=org.mpris.MediaPlayer2.*
+--talk-name=org.kde.StatusNotifierWatcher
+# Where players keep the covers they announce.
+--filesystem=/tmp:ro
+--filesystem=xdg-cache:ro
+--filesystem=xdg-music:ro
+--filesystem=xdg-config/mozilla:ro
+--filesystem=~/.mozilla:ro

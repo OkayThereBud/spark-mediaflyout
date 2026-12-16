@@ -1,0 +1,91 @@
+# The deb, rpm, apk and Arch packages. packaging/pack.sh sets the variables.
+name: spark-mediaflyout
+arch: @ARCH@
+version: @VERSION@
+release: "1"
+section: sound
+priority: optional
+maintainer: @MAINTAINER@
+license: @LICENSE@
+homepage: @HOMEPAGE@
+description: |-
+  Shows and controls what is playing
+  A flyout with the current track, its cover and full controls, opened with a
+  hotkey or the tray icon. Works with every player that supports MPRIS.
+
+contents:
+  - src: @ROOT@/usr
+    dst: /usr
+    type: tree
+
+# All of these are opened while the program runs, so no tool finds them.
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.28)
+      - libgcc-s1 | libgcc1
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libx11-6
+      - libx11-xcb1
+      - libxcb1
+      - libxcursor1
+      - libxi6
+      - libwayland-client0
+      - libegl1
+    recommends:
+      - libvulkan1
+      - mesa-vulkan-drivers
+      - libgl1-mesa-dri
+      - wireplumber | pulseaudio-utils
+      - xdg-utils
+      - xdg-desktop-portal
+      - fontconfig
+  rpm:
+    # Library names, as Fedora and openSUSE name their packages differently.
+    depends:
+      - libc.so.6(GLIBC_2.28)(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libX11.so.6()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libxcb.so.1()(64bit)
+      - libXcursor.so.1()(64bit)
+      - libXi.so.6()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libEGL.so.1()(64bit)
+    recommends:
+      - libvulkan.so.1()(64bit)
+      - wireplumber
+      - xdg-utils
+      - xdg-desktop-portal
+      - fontconfig
+  archlinux:
+    depends:
+      - glibc
+      - gcc-libs
+      - libxkbcommon
+      - libxkbcommon-x11
+      - libx11
+      - libxcb
+      - libxcursor
+      - libxi
+      - wayland
+      - libglvnd
+      - vulkan-icd-loader
+  apk:
+    depends:
+      - so:libc.musl-@MUSL_ARCH@.so.1
+      - so:libxkbcommon.so.0
+      - so:libxkbcommon-x11.so.0
+      - so:libX11.so.6
+      - so:libX11-xcb.so.1
+      - so:libxcb.so.1
+      - so:libXcursor.so.1
+      - so:libXi.so.6
+      - so:libwayland-client.so.0
+      - so:libEGL.so.1
+      - so:libvulkan.so.1
+
+archlinux:
+  packager: @MAINTAINER@

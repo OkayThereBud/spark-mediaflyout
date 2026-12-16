@@ -1,0 +1,18 @@
+name: spark-mediaflyout
+version: '@VERSION@'
+title: Spark Media Flyout
+summary: Shows and controls what is playing
+license: '@LICENSE@'
+links:
+  website: ['@HOMEPAGE@']
+description: |
+  A flyout with the current track, its cover and full controls, opened with a
+  hotkey or the tray icon. Works with every player that supports MPRIS.
+architectures: [@ARCH@]
+base: core24
+grade: stable
+# A confined snap may not control players that are not snaps themselves.
+confinement: classic
+apps:
+  spark-mediaflyout:
+    command: bin/spark-mediaflyout

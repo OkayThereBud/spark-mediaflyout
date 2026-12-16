@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.spark.MediaFlyout</id>
+  <name>Spark Media Flyout</name>
+  <summary>Shows and controls what is playing</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>@LICENSE@</project_license>
+  <developer id="spark">
+    <name>Spark</name>
+  </developer>
+  <description>
+    <p>
+      Press a hotkey or click the tray icon, and the current track appears with
+      its cover and full controls. It can also appear by itself when the track
+      changes.
+    </p>
+    <p>
+      Six designs are included, and everything about them can be changed in the
+      settings. Works with every player that supports MPRIS.
+    </p>
+  </description>
+  <url type="homepage">@HOMEPAGE@</url>
+  <url type="bugtracker">@HOMEPAGE@/issues</url>
+  <url type="vcs-browser">@HOMEPAGE@</url>
+  <url type="donation">https://buymeacoffee.com/okaytherebud</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/OkayThereBud/spark-mediaflyout/main/docs/images/designs.png</image>
+      <caption>The six designs</caption>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">app.spark.MediaFlyout.desktop</launchable>
+  <provides>
+    <binary>spark-mediaflyout</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

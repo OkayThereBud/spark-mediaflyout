@@ -1,0 +1,289 @@
+# Spark Media Flyout configuration.
+# Edit freely: changes are picked up while the app runs, and your own
+# comments are kept when the app saves. "auto" means the active design
+# decides. Delete a line to return it to its default.
+
+# Schema version, used to upgrade old files. Leave this alone.
+version = 2
+
+# Startup, background behaviour and the design in use.
+[general]
+# Which of the six designs the flyout uses. (poster | fluent | sliver | strata | gatefold | unit)
+design = "poster"
+# Launch in the background when you sign in.
+start_with_system = false
+# Show the flyout when the app is started by hand. Launches at sign-in always stay hidden.
+open_on_launch = true
+# When off, dismissing the flyout quits the app.
+run_in_background = true
+# Show an icon in the notification area. Click it to open the flyout.
+show_tray_icon = true
+
+# Colour, material and size. "auto" keeps the active design's own value.
+[appearance]
+# Light or dark version of the design. (system | light | dark)
+theme = "system"
+# Where the highlight colour comes from. (design | system | artwork | custom)
+accent_source = "design"
+# Used when the accent is set to custom. (#RRGGBB)
+accent_color = "#2F8CFF"
+# Replaces the panel colour of the design. (#RRGGBB or "auto")
+background_color = "auto"
+# How solid the panel is over its backdrop. 1 is fully opaque. (0.2 to 1 or "auto")
+opacity = "auto"
+# What shows through a translucent panel: the blurred desktop, the blurred artwork or nothing. (desktop | artwork | none)
+backdrop = "desktop"
+# How strongly the backdrop is blurred. (0 to 60 px)
+blur_intensity = 28
+# Roundness of the panel. (0 to 48 px or "auto")
+corner_radius = "auto"
+# Outline around the panel. (0 to 4 px or "auto")
+border_width = "auto"
+# Strength of the shadow under the panel. (0 to 1 or "auto")
+shadow = "auto"
+# Shaded surfaces and lighting. Off gives flat fills.
+gradients = true
+# The look of the flyout's icons. The settings window keeps its own. (phosphor | fluent | lucide | material-outlined | material-rounded | tabler | bootstrap)
+icon_set = "bootstrap"
+# Line weight of the icons. A set without this weight uses the nearest one it has. (auto | thin | light | regular | bold | fill)
+icon_style = "auto"
+# Draw play and pause, and shuffle and repeat while on, filled. Off draws them like the other icons.
+solid_icons = true
+# Size of the whole flyout, on top of the display's own scaling. (0.75 to 1.75 x)
+scale = 1
+# Width of the flyout. Each design has its own minimum. (280 to 960 px or "auto")
+width = "auto"
+# Space between the panel edge and its contents. (6 to 36 px or "auto")
+padding = "auto"
+# Multiplies the gaps between elements. (0.5 to 1.8 x)
+spacing = 1
+# A smaller version of the design with secondary details removed.
+compact = false
+
+# Typefaces and text size.
+[typography]
+# Each design has its own typeface; pick one here to use it everywhere. (auto | system | inter | instrument-sans | outfit | archivo | jersey | custom)
+font = "auto"
+# Used when the typeface is set to a font file.
+font_file = ""
+# Multiplies every text size in the flyout. (0.8 to 1.4 x)
+size = 1
+# Boldness of the title. 400 is regular, 700 is bold. (300 to 900 or "auto")
+weight = "auto"
+# Alignment of the title and artist. (auto | left | center)
+align = "auto"
+# Glide text that does not fit. Off truncates it.
+marquee = true
+# How fast long text glides. (10 to 120 px/s)
+marquee_speed = 32
+
+# How the flyout opens, closes and reacts.
+[motion]
+# How the flyout appears. (auto | slide | scale | fade | unfold | drop | none)
+open_animation = "auto"
+# How the flyout leaves. (auto | slide | scale | fade | unfold | drop | none)
+close_animation = "auto"
+# Length of the open animation. Closing takes two thirds of it and other transitions scale with it. (60 to 800 ms)
+duration = 220
+# The feel of movement. (smooth | snappy | spring | linear)
+easing = "smooth"
+# Controls respond when the pointer is over them.
+hover_effects = true
+# Replace movement with instant changes. System follows the accessibility setting. (system | on | off)
+reduce_motion = "system"
+
+# Where the flyout opens and when it goes away.
+[window]
+# Where the flyout opens. (bottom-right | bottom-center | bottom-left | top-right | top-center | top-left | center | cursor)
+position = "bottom-right"
+# Distance from the left or right screen edge. (0 to 400 px)
+offset_x = 12
+# Distance from the taskbar or the top or bottom screen edge. (0 to 400 px)
+offset_y = 12
+# Reopen at the last dragged position instead of the one above.
+remember_position = false
+# Move the flyout by dragging an empty part of it.
+draggable = true
+# Which monitor to open on. (cursor | primary | index)
+screen = "cursor"
+# Used when the screen is chosen by number. Falls back to the primary screen if it is disconnected. (1 to 8)
+screen_number = 1
+# Stay above other windows.
+always_on_top = true
+# Measure the margins from the edge of the screen, so the flyout opens over the taskbar. Dragging can put it there either way.
+cover_taskbar = false
+# Keyboard shortcuts work straight away. Off leaves focus where it was.
+focus_on_open = true
+# Dismiss when another window is clicked. Pinning the flyout overrides this.
+close_on_outside_click = false
+# Dismiss with the Escape key.
+close_on_escape = true
+# Dismiss after a period without interaction. Hovering pauses the countdown. Off, a flyout opened from the tray icon still closes after the track change duration.
+auto_close = false
+# Idle time before closing automatically. (1 to 60 s)
+auto_close_delay = 6
+# Flyouts normally stay out of the taskbar and the window switcher.
+show_in_taskbar = false
+# Also when playback starts, pauses or stops, for example with the media keys of the keyboard. Appears briefly without taking focus, then closes after the delay below.
+open_on_track_change = true
+# How long the flyout stays when it opened by itself or from the tray icon, counted from the last time it was used. Hovering pauses the countdown. (1 to 20 s)
+track_change_delay = 4
+# Do not open by itself over games, videos or presentations.
+quiet_in_fullscreen = false
+
+# Global shortcuts. An empty shortcut is disabled.
+[hotkeys]
+# Listen for these shortcuts in every app.
+enabled = true
+# Show or dismiss the flyout. (for example "Ctrl+Alt+M")
+toggle = "Ctrl+Alt+M"
+# Play or pause the active player. (for example "Ctrl+Alt+M")
+play_pause = ""
+# Skip to the next track. (for example "Ctrl+Alt+M")
+next = ""
+# Go back a track. (for example "Ctrl+Alt+M")
+previous = ""
+# Raise the volume by one step. (for example "Ctrl+Alt+M")
+volume_up = ""
+# Lower the volume by one step. (for example "Ctrl+Alt+M")
+volume_down = ""
+
+# Buttons, the progress bar and volume.
+[controls]
+# Order of the playback buttons. Hidden buttons keep their place.
+order = ["shuffle", "rewind", "previous", "play", "next", "forward", "repeat"]
+# P works without it.
+show_previous = true
+# Space works without it.
+show_play = true
+# N works without it.
+show_next = true
+# S works without it.
+show_shuffle = true
+# R works without it.
+show_repeat = true
+# Show buttons that jump back and forward within the track.
+show_skip = false
+# How far the skip buttons and the arrow keys jump. (5 to 60 s)
+skip_seconds = 10
+# After three seconds, previous goes to the start of the track first.
+restart_first = false
+# How the buttons are distributed. (auto | left | center | spread)
+layout = "auto"
+# Background of the buttons. (auto | plain | filled | outline)
+button_style = "auto"
+# Size of the standard buttons. The play button scales along. (24 to 64 px or "auto")
+button_size = "auto"
+# Gap between buttons. (0 to 28 px or "auto")
+button_spacing = "auto"
+# The left and right arrows seek without it.
+show_progress = true
+# The barcode is drawn from the colours of the cover. (auto | line | segments | barcode)
+progress_style = "auto"
+# Thickness of the progress bar. (2 to 28 px or "auto")
+progress_height = "auto"
+# When the grip is visible. (auto | always | hover | never)
+progress_handle = "auto"
+# How time is shown next to the progress bar. (total | remaining | hidden)
+time = "total"
+# The up and down arrows change the volume without it.
+show_volume = true
+# Use the player's own volume where it has one, otherwise the system volume. Windows only has the system volume. (player | system)
+volume_target = "player"
+# Change per scroll notch, arrow key or hotkey press. (1 to 20 %)
+volume_step = 5
+# Scrolling anywhere on the flyout changes the volume.
+scroll_volume = true
+# Show the settings button. Ctrl+, and the tray menu always work.
+show_settings = true
+# Show the button that keeps the flyout open.
+show_pin = true
+# Show the button that closes the flyout. Escape and the hotkey work without it.
+show_close = true
+
+# The album cover and the colours taken from it.
+[artwork]
+# The cover settings below apply only while this is on.
+show = true
+# Edge length of the cover. (40 to 420 px or "auto")
+size = "auto"
+# Side of the panel the cover sits on. Strata stacks vertically, so there it moves the volume column. Poster centres the cover, so there it matters once the cover is smaller than the panel. (auto | left | right)
+position = "auto"
+# Roundness of the cover. (0 to 60 px or "auto")
+corner_radius = "auto"
+# Softens the cover itself. (0 to 40 px)
+blur = 0
+# 0 is black and white, 1 is the original. (0 to 2 x)
+saturation = 1
+# Shadow under the cover. (0 to 1 or "auto")
+shadow = "auto"
+# Tints the panel with the blurred cover. (0 to 1 or "auto")
+wash = "auto"
+# Let designs take colours from the cover by themselves. Off uses their fixed palette, unless the accent, backdrop or wash is set to use the artwork. Sliver's barcode is always made from the cover.
+dynamic_colors = false
+# Animation when the cover changes. (auto | crossfade | slide | zoom | none)
+transition = "none"
+# Shown when a track has no cover. (pattern | note | initials)
+fallback = "pattern"
+# What a click on the cover does. (play-pause | open-player | none)
+click = "play-pause"
+
+# Which players to follow and what to show about them.
+[media]
+# How the active player is chosen when several are open. When all are paused, the last one that played stays. (smart | system | preferred)
+session = "smart"
+# Part of a player's name. It wins whenever it is available.
+preferred_player = ""
+# Earlier names win when several players are playing.
+priority = ["spotify", "vlc"]
+# Players the flyout never shows.
+ignored = []
+# Show the artist.
+show_artist = true
+# Show the album where the design has room.
+show_album = true
+# Show which app is playing.
+show_source = true
+# Fictional sample tracks with working controls. When idle means no real player was found. (auto | always | never)
+demo = "auto"
+# How often to ask the player for its position while the flyout is open. Other changes arrive immediately. (250 to 5000 ms)
+refresh = 1000
+
+# Windows-only integration. Ignored on Linux.
+[windows]
+# Spotify adds a border and its logo to covers it sends to Windows. This removes them.
+crop_spotify_artwork = true
+# Keep the flyout out of screenshots, recordings and screen sharing.
+hide_from_capture = false
+
+# Linux-only integration. Ignored on Windows.
+[linux]
+# Automatic prefers X11 or XWayland, because Wayland does not let apps position their windows. Needs a restart. (auto | x11 | wayland)
+display = "auto"
+# Tool used to change the system volume. (auto | wpctl | pactl)
+mixer = "auto"
+# Skip playerctld, which repeats other players.
+ignore_proxies = true
+# Fetch covers that players publish as web links. Off shows only local covers.
+remote_artwork = true
+
+# Performance, logging and developer options.
+[advanced]
+# Upper limit while something is moving. Nothing is drawn while the flyout is still or hidden. (15 to 240 fps)
+max_fps = 60
+# Avoids tearing. Off lowers latency slightly.
+vsync = true
+# Automatic picks Direct3D 12 on Windows and Vulkan or OpenGL on Linux. Needs a restart. (auto | dx12 | vulkan | gl)
+gpu_backend = "auto"
+# Preferred card on machines with two. Needs a restart. (low | high)
+gpu_power = "low"
+# Uses less memory in the background. The first open after a pause takes slightly longer.
+release_gpu = true
+# How much detail the log contains. (error | warn | info | debug | trace)
+log_level = "info"
+# Saves the log next to the configuration file.
+log_to_file = false
+# Developer option: overlay with frames per second, time and count. Frames are only drawn when something moves, so a still flyout shows a low number.
+show_fps = false
+# Developer option: outline everything that can be clicked.
+show_bounds = false

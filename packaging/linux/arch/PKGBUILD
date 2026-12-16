@@ -1,0 +1,28 @@
+# Builds an Arch package from this source tree: cd packaging/linux/arch && makepkg -si
+pkgname=spark-mediaflyout
+pkgver=$(sed -n 's/^version = "\(.*\)"/\1/p' "${startdir:-.}/../../../Cargo.toml" | head -1)
+pkgrel=1
+pkgdesc='Shows and controls what is playing'
+arch=(x86_64 aarch64)
+url='https://github.com/OkayThereBud/spark-mediaflyout'
+license=('GPL-3.0-only')
+depends=(glibc gcc-libs libxkbcommon libxkbcommon-x11 libx11 libxcb libxcursor libxi wayland libglvnd vulkan-icd-loader)
+makedepends=(cargo python)
+optdepends=('wireplumber: system volume on PipeWire' 'libpulse: system volume on PulseAudio'
+    'xdg-desktop-portal: theme, file dialogs and Wayland hotkeys')
+options=(!lto !debug)
+
+build() {
+    cd "$startdir/../../.."
+    CARGO_TARGET_DIR="$srcdir/target" cargo build --release --locked
+    python packaging/notices.py > "$srcdir/notices.txt"
+}
+
+package() {
+    cd "$startdir/../../.."
+    install -Dm755 "$srcdir/target/release/$pkgname" -t "$pkgdir/usr/bin"
+    install -Dm644 packaging/linux/app.spark.MediaFlyout.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 packaging/linux/app.spark.MediaFlyout.png -t "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+    install -Dm644 "$srcdir/notices.txt" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.txt"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

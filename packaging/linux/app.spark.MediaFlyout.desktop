@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Spark Media Flyout
+Comment=Shows and controls what is playing
+Exec=spark-mediaflyout
+Icon=app.spark.MediaFlyout
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=music;media;player;volume;
+StartupNotify=false
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Exec=spark-mediaflyout settings
